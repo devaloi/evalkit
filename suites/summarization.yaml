@@ -1,0 +1,31 @@
+name: summarization-eval
+description: Evaluate summarization quality
+provider: openai
+model: gpt-4
+scorer: contains
+timeout_per_case: 30s
+cases:
+  - name: news-summary
+    prompt: |
+      Summarize in one sentence: "NASA's Perseverance rover has discovered
+      organic molecules on Mars, suggesting the planet may have once harbored
+      microbial life. Scientists are analyzing rock samples collected from
+      Jezero Crater."
+    expected: "Mars"
+    scorer: contains
+
+  - name: tech-summary
+    prompt: |
+      Summarize in one sentence: "Apple announced the M3 chip featuring
+      improved GPU performance and energy efficiency. The new chip powers
+      the latest MacBook Pro lineup."
+    expected: "M3"
+    scorer: contains
+
+  - name: summary-quality
+    prompt: |
+      Summarize: "The quick brown fox jumps over the lazy dog. This sentence
+      contains every letter of the English alphabet and is commonly used for
+      typing practice."
+    expected: "fox"
+    scorer: levenshtein

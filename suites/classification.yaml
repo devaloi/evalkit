@@ -1,0 +1,27 @@
+name: classification-eval
+description: Evaluate text classification accuracy
+provider: openai
+model: gpt-4
+scorer: exact
+timeout_per_case: 30s
+cases:
+  - name: positive-review
+    prompt: |
+      Classify the following review as positive, negative, or neutral.
+      Review: "This product is amazing, I love it!"
+      Classification:
+    expected: "positive"
+
+  - name: negative-review
+    prompt: |
+      Classify the following review as positive, negative, or neutral.
+      Review: "Terrible quality, broke after one day."
+      Classification:
+    expected: "negative"
+
+  - name: neutral-review
+    prompt: |
+      Classify the following review as positive, negative, or neutral.
+      Review: "The product arrived on time. It works as described."
+      Classification:
+    expected: "neutral"

@@ -1,0 +1,27 @@
+name: extraction-eval
+description: Evaluate entity extraction accuracy
+provider: openai
+model: gpt-4
+scorer: json_schema
+timeout_per_case: 30s
+cases:
+  - name: person-company-city
+    prompt: |
+      Extract entities from: "John works at Google in NYC"
+      Return JSON: {"name": "", "company": "", "city": ""}
+    expected: '{"type":"object","required":["name","company","city"],"properties":{"name":{"type":"string"},"company":{"type":"string"},"city":{"type":"string"}}}'
+    scorer: json_schema
+
+  - name: product-price
+    prompt: |
+      Extract entities from: "The iPhone 15 Pro costs $999"
+      Return JSON: {"product": "", "price": ""}
+    expected: '{"type":"object","required":["product","price"],"properties":{"product":{"type":"string"},"price":{"type":"string"}}}'
+    scorer: json_schema
+
+  - name: date-location
+    prompt: |
+      Extract entities from: "The conference is on March 15 in San Francisco"
+      Return JSON: {"date": "", "location": ""}
+    expected: '{"type":"object","required":["date","location"],"properties":{"date":{"type":"string"},"location":{"type":"string"}}}'
+    scorer: json_schema
