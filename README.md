@@ -1,6 +1,7 @@
 # evalkit
 
-[![Go](https://img.shields.io/badge/Go-1.26-blue.svg)](https://go.dev/)
+[![CI](https://github.com/devaloi/evalkit/actions/workflows/ci.yml/badge.svg)](https://github.com/devaloi/evalkit/actions/workflows/ci.yml)
+[![Go](https://img.shields.io/badge/Go-1.25-blue.svg)](https://go.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A framework for running evaluation suites against LLM outputs — YAML-defined test cases, pluggable scoring strategies, parallel execution, comparison mode, and JSON + markdown reporting.
